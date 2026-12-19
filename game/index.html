@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Aurora Runway — Night Mail Flight</title>
+<meta name="description" content="Fly the night mail through aurora rings over fjord, desert and alpine terrain, then land on the lit runway. A complete keyboard-and-mouse flight game with no dependencies.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ccircle cx='50' cy='50' r='38' fill='none' stroke='%23ffc857' stroke-width='10'/%3E%3Cpath d='M18 62 L50 34 L82 62 L50 52 Z' fill='%23eef4ff'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main id="stage">
+  <canvas id="sky" width="1280" height="720" aria-label="Aurora Runway flight view"></canvas>
+
+  <section id="menu" class="panel" aria-label="Main menu">
+    <p class="kicker">NIGHT MAIL · THREE ROUTES · ONE RUNWAY</p>
+    <h1>Aurora Runway</h1>
+    <p class="lede">Thread the glowing mail rings over fjord, desert and storm-lit
+      peaks, mind your fuel and the terrain, then put the little courier plane
+      down on the runway lights. Every pixel is drawn in code; every sound is
+      synthesized live.</p>
+
+    <div class="routes" role="radiogroup" aria-label="Choose a route">
+      <button class="route selected" data-route="0" role="radio" aria-checked="true">
+        <strong>1 · Fjord Night Mail</strong>
+        <span>Aurora over black water, 8 rings, gentle crosswind.</span>
+        <em data-best="0"></em>
+      </button>
+      <button class="route" data-route="1" role="radio" aria-checked="false">
+        <strong>2 · Desert Dawn Courier</strong>
+        <span>Sunrise dunes and thermals, 10 rings, longer leg.</span>
+        <em data-best="1"></em>
+      </button>
+      <button class="route" data-route="2" role="radio" aria-checked="false">
+        <strong>3 · Alpine Storm Post</strong>
+        <span>Twelve tight rings, gusting wind, thin mountain air.</span>
+        <em data-best="2"></em>
+      </button>
+    </div>
+
+    <div class="row">
+      <label>Difficulty
+        <select id="difficulty">
+          <option value="relaxed">Relaxed — wide rings, full tanks</option>
+          <option value="classic" selected>Classic — the intended flight</option>
+          <option value="expert">Expert — tight rings, gusty, thirsty</option>
+        </select>
+      </label>
+      <label class="check"><input type="checkbox" id="mouseSteer"> Mouse steering</label>
+      <label class="check"><input type="checkbox" id="soundOn" checked> Sound</label>
+    </div>
+
+    <button id="takeoff" class="primary">Take off&nbsp; <kbd>Enter</kbd></button>
+
+    <div class="controls">
+      <span><kbd>←</kbd><kbd>→</kbd> / <kbd>A</kbd><kbd>D</kbd> bank</span>
+      <span><kbd>↑</kbd><kbd>↓</kbd> / <kbd>W</kbd><kbd>S</kbd> pitch</span>
+      <span><kbd>R</kbd>/<kbd>F</kbd> throttle</span>
+      <span><kbd>Space</kbd> boost</span>
+      <span><kbd>B</kbd> air brake</span>
+      <span><kbd>G</kbd> landing gear</span>
+      <span><kbd>C</kbd> camera</span>
+      <span><kbd>P</kbd> pause</span>
+      <span><kbd>M</kbd> mute</span>
+    </div>
+    <p class="fine">Land with gear down, slow and gentle, between the runway
+      lights. Stall, terrain and an empty tank all end the delivery.</p>
+  </section>
+
+  <section id="result" class="panel hidden" aria-label="Flight result">
+    <p class="kicker" id="resultKicker">DELIVERY COMPLETE</p>
+    <h2 id="resultTitle">Touchdown</h2>
+    <div id="grade">A</div>
+    <dl id="resultStats"></dl>
+    <div class="row center">
+      <button id="again" class="primary">Fly again&nbsp; <kbd>Enter</kbd></button>
+      <button id="toMenu">Route board</button>
+    </div>
+  </section>
+
+  <section id="paused" class="panel small hidden" aria-label="Paused">
+    <h2>Holding pattern</h2>
+    <p>The mail can wait a moment.</p>
+    <div class="row center">
+      <button id="resume" class="primary">Resume&nbsp; <kbd>P</kbd></button>
+      <button id="quitFlight">Abandon flight</button>
+    </div>
+  </section>
+
+  <div id="toast" role="status" aria-live="polite"></div>
+</main>
+<script type="module" src="src/game.js"></script>
+</body>
+</html>
